@@ -1,0 +1,26 @@
+{
+  "AlarmName": "EC2-High-CPU-Alarm",
+  "AlarmDescription": "Triggers when EC2 CPU utilization exceeds 70% for two consecutive 5-minute periods (10 minutes sustained).",
+  "ActionsEnabled": true,
+  "AlarmActions": [
+    "arn:aws:sns:<region>:<account-id>:EC2-CPU-Alerts"
+  ],
+  "OKActions": [
+    "arn:aws:sns:<region>:<account-id>:EC2-CPU-Alerts"
+  ],
+  "MetricName": "CPUUtilization",
+  "Namespace": "AWS/EC2",
+  "Statistic": "Average",
+  "Dimensions": [
+    {
+      "Name": "InstanceId",
+      "Value": "<instance-id>"
+    }
+  ],
+  "Period": 300,
+  "EvaluationPeriods": 2,
+  "DatapointsToAlarm": 2,
+  "Threshold": 70.0,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "TreatMissingData": "missing"
+}
